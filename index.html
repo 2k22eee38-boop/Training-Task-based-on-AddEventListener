@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Typing Animation</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.container {
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #667eea;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #5563d6;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  color: #555;
+}
+
+#output {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  min-height: 28px;
+  color: #333;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Typing Animation</h2>
+
+  <input type="text" id="textInput" placeholder="Enter text here">
+
+  <button id="startBtn">Press Me</button>
+
+  <label>
+    Speed Level
+    <input type="number" id="speedControl" min="1" max="10" value="1">
+  </label>
+
+  <div id="output"></div>
+</div>
+
+<script>
+const textInput = document.querySelector("#textInput");
+const startBtn = document.querySelector("#startBtn");
+const speedControl = document.querySelector("#speedControl");
+const output = document.querySelector("#output");
+
+const BASE_SPEED = 200;
+const SPEED_STEP = 18;
+
+let text = "";
+let index = 0;
+let timer = null;
+
+function getSpeed() {
+  return BASE_SPEED - (Number(speedControl.value) - 1) * SPEED_STEP;
+}
+
+function startTyping() {
+  clearInterval(timer);
+
+  timer = setInterval(() => {
+    if (index <= text.length) {
+      output.textContent = text.substring(0, index);
+      index++;
+    } else {
+      index = 0;
+    }
+  }, getSpeed());
+}
+
+startBtn.addEventListener("click", () => {
+  text = textInput.value;
+  index = 0;
+  speedControl.value = 1;
+  startTyping();
+});
+
+speedControl.addEventListener("input", startTyping);
+</script>
+
+</body>
+</html>
